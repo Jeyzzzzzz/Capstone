@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders - Mekeni's Kitchenette</title>
+  <link rel="stylesheet" href="Main.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="Main.html">Mekeni's Kitchenette</a>
+
+  <nav class="nav" id="navMenu">
+    <a href="Main.html">Home</a>
+    <a href="Menu.html">Menu</a>
+    <a href="Catering.html">Catering</a>
+    <a class="active" href="Orders.html">Orders</a>
+    <a href="Contact.html">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <a class="icon-link" href="Orders.html">🛒</a>
+    <span class="icon-link">🔔</span>
+    <button class="login-btn">Login</button>
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="cart-title-row">
+    <div>
+      <h1 class="page-title">Your Cart</h1>
+      <p>Review your selected meals before checkout.</p>
+    </div>
+
+    <a href="Menu.html" class="outline-btn">← Continue Ordering</a>
+  </div>
+
+  <section class="cart-layout improved-cart-layout">
+
+    <div class="cart-left">
+
+      <div class="table-box cart-table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Subtotal</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+
+          <tbody id="cartBody">
+            <!-- JavaScript will display cart items here -->
+          </tbody>
+        </table>
+      </div>
+
+      <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+
+    </div>
+
+    <div class="summary-card improved-summary-card">
+      <h3>Order Summary</h3>
+
+      <div class="summary-row">
+        <span>Sub Total</span>
+        <b id="subtotalText">₱0.00</b>
+      </div>
+
+      <div class="summary-row">
+        <span>Delivery Fee</span>
+        <b id="deliveryText">₱0.00</b>
+      </div>
+
+      <div class="summary-row summary-total">
+        <span>Total</span>
+        <b id="totalText">₱0.00</b>
+      </div>
+
+      <button class="green-btn checkout-btn" onclick="placeOrder()">Checkout</button>
+
+      <p class="summary-note">
+        Make sure your order is correct before placing checkout.
+      </p>
+    </div>
+
+  </section>
+
+</main>
+
+<div class="modal" id="orderModal">
+  <div class="modal-box">
+    <div class="check-icon">✓</div>
+    <h3>Order Placed!</h3>
+    <p>Thank you! Your order has been placed successfully.</p>
+    <br>
+    <button class="green-btn" onclick="location.reload()">OK</button>
+  </div>
+</div>
+
+<script src="Main.js"></script>
+</body>
+</html>

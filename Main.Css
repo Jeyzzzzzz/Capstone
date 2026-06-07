@@ -1,0 +1,1144 @@
+/* =========================================================
+   GENERAL RESET
+   This part applies to all pages: Main, Menu, Catering, Orders, Contact
+========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   COLOR VARIABLES
+   This part controls the main colors of your system
+========================================================= */
+:root {
+  --green: #4A631F;
+  --dark: #314415;
+  --bg: #d9d9d9;
+  --card: #efefef;
+  --border: #333;
+}
+
+/* =========================================================
+   BODY STYLE
+   This part is for the background and text color of all pages
+========================================================= */
+body {
+  background: var(--bg);
+  color: #111;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================================
+   HEADER / NAVIGATION
+   This part is for the top navigation bar:
+   Home, Menu, Catering, Orders, Contact
+========================================================= */
+.topbar {
+  background: #eeeeee;
+  border-bottom: 2px solid var(--green);
+  min-height: 45px;
+  padding: 8px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.logo {
+  font-family: cursive;
+  color: var(--green);
+  font-size: 20px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.nav a {
+  font-size: 12px;
+  color: #222;
+}
+
+.nav a:hover,
+.nav .active {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   HEADER ICONS
+   This part is for cart, notification, login, and menu button
+========================================================= */
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--green);
+}
+
+.icon-link {
+  font-size: 18px;
+}
+
+.login-btn,
+.green-btn {
+  background: var(--green);
+  color: #fff;
+  border: 1px solid var(--dark);
+  padding: 7px 16px;
+  border-radius: 3px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.login-btn:hover,
+.green-btn:hover {
+  background: var(--dark);
+}
+
+.outline-btn {
+  background: #fff;
+  color: #111;
+  border: 1px solid var(--green);
+  padding: 7px 16px;
+  border-radius: 3px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.menu-toggle {
+  display: none;
+  color: var(--green);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   MAIN CONTAINER
+   This part controls the spacing inside every page
+========================================================= */
+.container {
+  padding: 18px 24px;
+  width: 100%;
+}
+
+/* =========================================================
+   MAIN PAGE - HERO SECTION
+   This part is for the big banner image on Main.html
+========================================================= */
+.hero {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  padding: 35px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+/* This creates a clean light overlay on the left side of the hero */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.88) 0%,
+    rgba(255,255,255,0.65) 38%,
+    rgba(255,255,255,0.18) 100%
+  );
+}
+
+.hero-content {
+  max-width: 430px;
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.25);
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.hero-content small {
+  font-size: 14px;
+  color: var(--dark);
+  font-weight: bold;
+}
+
+.hero-content h1 {
+  font-size: 34px;
+  line-height: 1.08;
+  font-weight: 500;
+  margin: 10px 0 12px;
+}
+
+.hero-content p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   SECTION TITLE
+   This part is for titles like Featured Dishes, Menu, etc.
+========================================================= */
+.section-head,
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0 14px;
+}
+
+.section-head h1,
+.section-head h2,
+.menu-header h1,
+.page-title {
+  color: var(--green);
+  font-weight: 400;
+}
+
+.section-head h1,
+.menu-header h1,
+.page-title {
+  font-size: 28px;
+}
+
+.section-head h2 {
+  font-size: 24px;
+  color: #111;
+}
+
+.view-link {
+  font-size: 12px;
+  color: var(--green);
+}
+
+/* =========================================================
+   MAIN PAGE - FEATURED DISHES
+   This part is for the food cards on Main.html
+========================================================= */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* =========================================================
+   FOOD CARD DESIGN
+   This part is used by Main.html and Menu.html
+========================================================= */
+.food-card,
+.package-card,
+.panel,
+.summary-card,
+.form-panel {
+  background: var(--card);
+  border: 2px solid var(--border);
+  padding: 8px;
+}
+
+.food-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #f4f4f4;
+  transition: 0.2s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 14px rgba(0,0,0,0.18);
+}
+
+.food-card img,
+.package-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: none;
+  border-bottom: 2px solid #333;
+}
+
+.food-card h3,
+.package-card h3 {
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+.food-card p,
+.package-card p {
+  font-size: 12px;
+  margin: 3px 0;
+}
+
+.food-card h3,
+.food-card p,
+.food-card .green-btn {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.food-card .green-btn,
+.package-card .green-btn {
+  width: calc(100% - 20px);
+  text-align: center;
+  padding: 7px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+/* =========================================================
+   MENU PAGE
+   This part is for Menu.html search bar, categories, and menu cards
+========================================================= */
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0 18px;
+}
+
+.menu-header h1 {
+  font-size: 32px;
+  color: var(--green);
+  font-weight: 400;
+}
+
+/* Search bar on Menu page */
+.search-box {
+  width: 280px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 2px solid var(--green);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.search-box input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.search-box button {
+  border: none;
+  background: #ffffff;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+/* Category buttons */
+.category-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.category-row button {
+  background: #ffffff;
+  border: 1px solid #222;
+  color: #111;
+  padding: 7px 20px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.category-row button:hover {
+  background: #e8e8e8;
+}
+
+.category-row button.active {
+  background: var(--green);
+  color: #ffffff;
+  border-color: var(--green);
+}
+
+/* Menu card grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.menu-card {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 14px rgba(0,0,0,0.18);
+}
+
+.menu-card img,
+.menu-img {
+  width: 100%;
+  height: 150px;
+  max-height: 150px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 2px solid #333;
+}
+
+.menu-card h3 {
+  font-size: 17px;
+  margin: 10px 10px 4px;
+}
+
+.menu-card p {
+  font-size: 12px;
+  margin: 3px 10px;
+}
+
+.menu-card p:nth-of-type(2) {
+  font-weight: bold;
+  color: #111;
+}
+
+/* Quantity buttons inside menu card */
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 10px;
+}
+
+.qty button {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #333;
+  background: #ffffff;
+  color: #111;
+  font-size: 13px;
+}
+
+.qty span {
+  font-size: 14px;
+}
+
+/* Add to cart button */
+.menu-card .green-btn {
+  width: calc(100% - 20px);
+  margin: 8px 10px 12px;
+  padding: 8px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* =========================================================
+   CATERING PAGE
+   This part is for Catering.html packages and booking form
+========================================================= */
+
+.catering-head {
+  margin-top: 25px;
+  margin-bottom: 18px;
+}
+
+.catering-head h1 {
+  font-size: 28px;
+  color: var(--green);
+}
+
+.catering-subtext {
+  font-size: 13px;
+  color: #555;
+  margin-top: 4px;
+}
+
+.catering-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 18px;
+  align-items: start;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.improved-package-card {
+  background: #f4f4f4;
+  border: 2px solid #333;
+  border-radius: 6px;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  transition: 0.2s ease;
+}
+
+.improved-package-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 14px rgba(0,0,0,0.18);
+}
+
+.improved-package-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 2px solid #333;
+}
+
+.package-content {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.package-content h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.package-price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #111;
+  margin-bottom: 4px;
+}
+
+.package-pax {
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.inclusion-box {
+  margin-bottom: 14px;
+}
+
+.inclusion-box h4 {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--dark);
+}
+
+.inclusion-box ul {
+  padding-left: 18px;
+}
+
+.inclusion-box li {
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.package-content .green-btn {
+  margin-top: auto;
+  width: 100%;
+  text-align: center;
+  padding: 9px;
+  font-weight: bold;
+}
+
+.catering-form {
+  background: #f4f4f4;
+  border: 2px solid #333;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.catering-form h2 {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.catering-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #222;
+}
+
+.catering-form input,
+.catering-form textarea {
+  width: 100%;
+  padding: 9px 10px;
+  margin-bottom: 12px;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 12px;
+}
+
+.catering-form textarea {
+  height: 80px;
+  resize: none;
+}
+
+.catering-form .green-btn {
+  width: 100%;
+  padding: 10px;
+  font-weight: bold;
+}
+
+/* =========================================================
+   RESPONSIVE CATERING PAGE
+========================================================= */
+
+@media(max-width: 1200px) {
+  .package-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 950px) {
+  .catering-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .package-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 700px) {
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catering-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* =========================================================
+   FORM DESIGN
+   This part is for booking form and contact form
+========================================================= */
+.form-panel h2,
+.summary-card h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.form-panel label {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.form-panel input,
+.form-panel textarea,
+.form-panel select {
+  width: 100%;
+  padding: 7px;
+  margin: 4px 0 8px;
+  border: 1px solid #333;
+  border-radius: 3px;
+  background: #e8e8e8;
+  font-size: 12px;
+}
+
+.form-panel textarea {
+  height: 58px;
+  resize: none;
+}
+
+.form-panel .green-btn {
+  width: 100%;
+}
+
+/* =========================================================
+   IMPROVED ORDERS / CART PAGE
+   This part improves Orders.html
+========================================================= */
+
+.cart-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 18px;
+}
+
+.cart-title-row p {
+  font-size: 13px;
+  color: #555;
+  margin-top: 4px;
+}
+
+.improved-cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 20px;
+  align-items: start;
+}
+
+.cart-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cart-table-box {
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f4f4f4;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.cart-table-box table {
+  min-width: 700px;
+}
+
+.cart-table-box th {
+  background: #e9e9e9;
+  color: #111;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 12px;
+}
+
+.cart-table-box td {
+  background: #f7f7f7;
+  font-size: 12px;
+  padding: 12px;
+}
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.thumb {
+  width: 58px;
+  height: 45px;
+  object-fit: cover;
+  border: 1px solid #333;
+  border-radius: 3px;
+}
+
+.small-btn {
+  border: 1px solid #333;
+  background: #fff;
+  padding: 3px 8px;
+  margin: 0 4px;
+  border-radius: 3px;
+}
+
+.remove-btn {
+  border: 1px solid #d44;
+  color: #d44;
+  background: #fff;
+  padding: 5px 10px;
+  border-radius: 3px;
+}
+
+.clear-btn {
+  width: fit-content;
+  border: 1px solid #d44;
+  color: #d44;
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 3px;
+}
+
+.clear-btn:hover,
+.remove-btn:hover {
+  background: #ffecec;
+}
+
+.improved-summary-card {
+  background: #f4f4f4;
+  border: 2px solid #333;
+  border-radius: 6px;
+  padding: 18px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.improved-summary-card h3 {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+.summary-total {
+  border-bottom: none;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+.summary-note {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #555;
+  text-align: center;
+}
+
+/* Empty cart message design */
+#cartBody td[colspan="5"] {
+  text-align: center;
+  padding: 35px;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Responsive cart page */
+@media(max-width: 950px) {
+  .improved-cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(max-width: 600px) {
+  .cart-table-box table {
+    min-width: 600px;
+  }
+
+  .improved-summary-card {
+    padding: 14px;
+  }
+}
+
+/* =========================================================
+   MODAL POPUP
+   This part is for booking/order confirmation popup
+========================================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-box {
+  width: 420px;
+  max-width: 90%;
+  background: #e1e1e1;
+  border: 2px solid #444;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+.check-icon {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #25a625;
+  color: #25a625;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 31px;
+  margin: 0 auto 10px;
+}
+
+/* =========================================================
+   PLAIN CONTACT PAGE
+   This part improves Contact.html with a clean simple layout
+========================================================= */
+
+.contact-title {
+  margin: 25px 0 18px;
+}
+
+.contact-title h1 {
+  color: var(--green);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.contact-title p {
+  font-size: 13px;
+  color: #555;
+  margin-top: 5px;
+}
+
+.plain-contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.plain-contact-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.plain-contact-card {
+  background: #f4f4f4;
+  border: 1px solid #bcbcbc;
+  border-left: 5px solid var(--green);
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 120px;
+}
+
+.plain-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--green);
+  color: white;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.plain-contact-card h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.plain-contact-card p {
+  font-size: 14px;
+  color: #333;
+}
+
+.plain-message-box {
+  background: #f4f4f4;
+  border: 1px solid #bcbcbc;
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.plain-message-box h2 {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.plain-message-box label {
+  font-size: 12px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.plain-message-box input,
+.plain-message-box textarea {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #999;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  background: white;
+  font-size: 12px;
+}
+
+.plain-message-box textarea {
+  height: 90px;
+  resize: none;
+}
+
+.plain-message-box .green-btn {
+  width: 100%;
+  padding: 10px;
+  font-weight: bold;
+}
+
+/* Responsive Contact Page */
+@media(max-width: 950px) {
+  .plain-contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .plain-contact-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .plain-contact-info {
+    grid-template-columns: 1fr;
+  }
+
+  .plain-contact-card {
+    min-height: auto;
+  }
+}
+/* =========================================================
+   RESPONSIVE DESIGN - TABLET
+   This part makes the system fit tablet screens
+========================================================= */
+@media(max-width: 1100px) {
+  .food-grid,
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .catering-layout,
+  .cart-layout,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN - PHONE
+   This part makes the system fit mobile screens
+========================================================= */
+@media(max-width: 800px) {
+  .topbar {
+    padding: 9px 14px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 48px;
+    width: 100%;
+    flex-direction: column;
+    background: #eeeeee;
+    border-bottom: 2px solid var(--green);
+    padding: 12px;
+    text-align: center;
+  }
+
+  .nav.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .container {
+    padding: 14px;
+  }
+
+  .hero {
+    min-height: 330px;
+    padding: 22px;
+  }
+
+  .hero-content h1 {
+    font-size: 24px;
+  }
+
+  .menu-header,
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .food-grid,
+  .menu-grid,
+  .package-grid,
+  .contact-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN - SMALL PHONE
+   This part is for very small screens
+========================================================= */
+@media(max-width: 520px) {
+  .food-grid,
+  .menu-grid,
+  .package-grid,
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .login-btn {
+    padding: 6px 10px;
+  }
+
+  .hero-content h1 {
+    font-size: 21px;
+  }
+
+  .btn-row {
+    flex-direction: column;
+    max-width: 170px;
+  }
+
+  .food-card img,
+  .menu-card img {
+    height: 180px;
+  }
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - Mekeni's Kitchenette</title>
+  <link rel="stylesheet" href="Main.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="Main.html">Mekeni's Kitchenette</a>
+
+  <nav class="nav" id="navMenu">
+    <a href="Main.html">Home</a>
+    <a class="active" href="Menu.html">Menu</a>
+    <a href="Catering.html">Catering</a>
+    <a href="Orders.html">Orders</a>
+    <a href="Contact.html">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <a class="icon-link" href="Orders.html">🛒</a>
+    <span class="icon-link">🔔</span>
+    <button class="login-btn">Login</button>
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="menu-header">
+    <h1>Menu</h1>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search for dish..." onkeyup="searchFood()">
+      <button>🔍</button>
+    </div>
+  </div>
+
+  <div class="category-row">
+    <button class="active" onclick="filterCategory('all', this)">All</button>
+    <button onclick="filterCategory('silog', this)">Silog meals</button>
+    <button onclick="filterCategory('pasta', this)">Pasta</button>
+    <button onclick="filterCategory('chicken', this)">Chicken</button>
+    <button onclick="filterCategory('beef', this)">Beef</button>
+    <button onclick="filterCategory('pork', this)">Pork</button>
+    <button onclick="filterCategory('drinks', this)">Drinks</button>
+  </div>
+
+  <section class="menu-grid">
+
+    <div class="food-card menu-card" data-category="silog">
+      <img class="menu-img" src="Sisig.jpg" alt="Sisig">
+      <h3>Sisig</h3>
+      <p>Food Description</p>
+      <p>₱100.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Sisig', 100)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="silog">
+      <img class="menu-img" src="Tapsilog.jpg" alt="Tapsilog">
+      <h3>Tapsilog</h3>
+      <p>Food Description</p>
+      <p>₱120.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Tapsilog', 120)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="silog">
+      <img class="menu-img" src="Longsilog.jpg" alt="Longsilog">
+      <h3>Longsilog</h3>
+      <p>Food Description</p>
+      <p>₱110.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Longsilog', 110)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="silog">
+      <img class="menu-img" src="Tocilog.jpg" alt="Tocilog">
+      <h3>Tocilog</h3>
+      <p>Food Description</p>
+      <p>₱115.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Tocilog', 115)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="pasta">
+      <img class="menu-img" src="Spaghetti.jpg" alt="Spaghetti">
+      <h3>Spaghetti</h3>
+      <p>Food Description</p>
+      <p>₱90.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Spaghetti', 90)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="pasta">
+      <img class="menu-img" src="Carbonara.jpg" alt="Carbonara">
+      <h3>Carbonara</h3>
+      <p>Food Description</p>
+      <p>₱120.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Carbonara', 120)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="pasta">
+      <img class="menu-img" src="Pancit.jpg" alt="Pancit">
+      <h3>Pancit</h3>
+      <p>Food Description</p>
+      <p>₱100.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Pancit', 100)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="chicken">
+      <img class="menu-img" src="FriedChicken.jpg" alt="Fried Chicken">
+      <h3>Fried Chicken</h3>
+      <p>Food Description</p>
+      <p>₱130.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Fried Chicken', 130)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="chicken">
+      <img class="menu-img" src="ChickenAdobo.jpg" alt="Chicken Adobo">
+      <h3>Chicken Adobo</h3>
+      <p>Food Description</p>
+      <p>₱140.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Chicken Adobo', 140)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="chicken">
+      <img class="menu-img" src="ChickenCurry.jpg" alt="Chicken Curry">
+      <h3>Chicken Curry</h3>
+      <p>Food Description</p>
+      <p>₱150.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Chicken Curry', 150)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="beef">
+      <img class="menu-img" src="BeefTapa.jpg" alt="Beef Tapa">
+      <h3>Beef Tapa</h3>
+      <p>Food Description</p>
+      <p>₱150.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Beef Tapa', 150)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="beef">
+      <img class="menu-img" src="BeefSteak.jpg" alt="Beef Steak">
+      <h3>Beef Steak</h3>
+      <p>Food Description</p>
+      <p>₱160.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Beef Steak', 160)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="beef">
+      <img class="menu-img" src="BeefCaldereta.jpg" alt="Beef Caldereta">
+      <h3>Beef Caldereta</h3>
+      <p>Food Description</p>
+      <p>₱170.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Beef Caldereta', 170)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="pork">
+      <img class="menu-img" src="PorkAdobo.jpg" alt="Pork Adobo">
+      <h3>Pork Adobo</h3>
+      <p>Food Description</p>
+      <p>₱140.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Pork Adobo', 140)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="pork">
+      <img class="menu-img" src="LechonKawali.jpg" alt="Lechon Kawali">
+      <h3>Lechon Kawali</h3>
+      <p>Food Description</p>
+      <p>₱160.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Lechon Kawali', 160)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="pork">
+      <img class="menu-img" src="PorkChop.jpg" alt="Pork Chop">
+      <h3>Pork Chop</h3>
+      <p>Food Description</p>
+      <p>₱145.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Pork Chop', 145)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="drinks">
+      <img class="menu-img" src="IcedTea.jpg" alt="Iced Tea">
+      <h3>Iced Tea</h3>
+      <p>Cold Drink</p>
+      <p>₱40.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Iced Tea', 40)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="drinks">
+      <img class="menu-img" src="Softdrinks.jpg" alt="Softdrinks">
+      <h3>Softdrinks</h3>
+      <p>Cold Drink</p>
+      <p>₱35.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Softdrinks', 35)">Add to cart</button>
+    </div>
+
+    <div class="food-card menu-card" data-category="drinks">
+      <img class="menu-img" src="BottledWater.jpg" alt="Bottled Water">
+      <h3>Bottled Water</h3>
+      <p>Cold Drink</p>
+      <p>₱25.00</p>
+      <div class="qty">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+      </div>
+      <button class="green-btn" onclick="addToCart('Bottled Water', 25)">Add to cart</button>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="Main.js"></script>
+</body>
+</html>

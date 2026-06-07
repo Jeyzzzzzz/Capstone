@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Mekeni's Kitchenette</title>
+  <link rel="stylesheet" href="Main.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="Main.html">Mekeni's Kitchenette</a>
+
+  <nav class="nav" id="navMenu">
+    <a href="Main.html">Home</a>
+    <a href="Menu.html">Menu</a>
+    <a href="Catering.html">Catering</a>
+    <a href="Orders.html">Orders</a>
+    <a class="active" href="Contact.html">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <a class="icon-link" href="Orders.html">🛒</a>
+    <span class="icon-link">🔔</span>
+    <button class="login-btn">Login</button>
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="contact-title">
+    <h1>Contact Us</h1>
+    <p>Reach us through our contact details or send us a message.</p>
+  </div>
+
+  <section class="plain-contact-layout">
+
+    <div class="plain-contact-info">
+
+      <div class="plain-contact-card">
+        <span class="plain-icon">☎</span>
+        <div>
+          <h3>Phone</h3>
+          <p>09123456789</p>
+          <p>09123456789</p>
+        </div>
+      </div>
+
+      <div class="plain-contact-card">
+        <span class="plain-icon">✉</span>
+        <div>
+          <h3>Email</h3>
+          <p>mekeniskitchenette@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="plain-contact-card">
+        <span class="plain-icon">f</span>
+        <div>
+          <h3>Facebook</h3>
+          <p>Mekeni's Kitchenette and Catering Service</p>
+        </div>
+      </div>
+
+      <div class="plain-contact-card">
+        <span class="plain-icon">◎</span>
+        <div>
+          <h3>Instagram</h3>
+          <p>mekeniskitchenette</p>
+        </div>
+      </div>
+
+    </div>
+
+    <form class="plain-message-box">
+      <h2>Send Us a Message</h2>
+
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your name">
+
+      <label>Email</label>
+      <input type="email" placeholder="Enter your email">
+
+      <label>Message</label>
+      <textarea placeholder="Enter your message"></textarea>
+
+      <button type="button" class="green-btn">Send Message</button>
+    </form>
+
+  </section>
+
+</main>
+
+<script src="Main.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Mekeni's Kitchenette</title>
+  <link rel="stylesheet" href="Main.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="Main.html">Mekeni's Kitchenette</a>
+
+  <nav class="nav" id="navMenu">
+    <a class="active" href="Main.html">Home</a>
+    <a href="Menu.html">Menu</a>
+    <a href="Catering.html">Catering</a>
+    <a href="Orders.html">Orders</a>
+    <a href="Contact.html">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <a class="icon-link" href="Orders.html">🛒</a>
+    <span class="icon-link">🔔</span>
+    <button class="login-btn">Login</button>
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="hero" style="
+  background:
+    linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+">
+  <div class="hero-content">
+    <small>Welcome to</small>
+    <h1>Fresh Meals and<br>Catering Services for<br>Every Occasion</h1>
+    <p>
+      Delicious meals made with love. Order your favorite dishes online
+      and book our catering services for your next event.
+    </p>
+
+    <div class="btn-row">
+      <a href="Menu.html" class="green-btn">Order Now</a>
+      <a href="Catering.html" class="outline-btn">Book Catering</a>
+    </div>
+  </div>
+</section>
+
+  <div class="section-head improved-section-head">
+    <div>
+      <h2>Featured Dishes</h2>
+      <p>Customer favorites from Mekeni's Kitchenette</p>
+    </div>
+
+    <a class="view-link" href="Menu.html">View all Menu ➜</a>
+  </div>
+
+  <section class="food-grid improved-food-grid">
+
+    <div class="food-card improved-card">
+      <img src="Sisig.jpg" alt="Sisig">
+      <div class="card-info">
+        <h3>Sisig</h3>
+        <p class="desc">Crispy, savory, and flavorful Filipino favorite.</p>
+        <div class="price-row">
+          <strong>₱100.00</strong>
+        </div>
+        <button class="green-btn" onclick="addToCart('Sisig', 100)">Order Now</button>
+      </div>
+    </div>
+
+    <div class="food-card improved-card">
+      <img src="Sisig.jpg" alt="Sisig">
+      <div class="card-info">
+        <h3>Sisig</h3>
+        <p class="desc">Perfect meal for lunch, dinner, or quick cravings.</p>
+        <div class="price-row">
+          <strong>₱100.00</strong>
+        </div>
+        <button class="green-btn" onclick="addToCart('Sisig', 100)">Order Now</button>
+      </div>
+    </div>
+
+    <div class="food-card improved-card">
+      <img src="Sisig.jpg" alt="Sisig">
+      <div class="card-info">
+        <h3>Sisig</h3>
+        <p class="desc">Served hot with rice and rich seasoning.</p>
+        <div class="price-row">
+          <strong>₱100.00</strong>
+        </div>
+        <button class="green-btn" onclick="addToCart('Sisig', 100)">Order Now</button>
+      </div>
+    </div>
+
+    <div class="food-card improved-card">
+      <img src="Sisig.jpg" alt="Sisig">
+      <div class="card-info">
+        <h3>Sisig</h3>
+        <p class="desc">A best-selling dish made fresh daily.</p>
+        <div class="price-row">
+          <strong>₱100.00</strong>
+        </div>
+        <button class="green-btn" onclick="addToCart('Sisig', 100)">Order Now</button>
+      </div>
+    </div>
+
+  </section>
+
+
+
+<script src="Main.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catering - Mekeni's Kitchenette</title>
+  <link rel="stylesheet" href="Main.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="Main.html">Mekeni's Kitchenette</a>
+
+  <nav class="nav" id="navMenu">
+    <a href="Main.html">Home</a>
+    <a href="Menu.html">Menu</a>
+    <a class="active" href="Catering.html">Catering</a>
+    <a href="Orders.html">Orders</a>
+    <a href="Contact.html">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <a class="icon-link" href="Orders.html">🛒</a>
+    <span class="icon-link">🔔</span>
+    <button class="login-btn">Login</button>
+    <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="section-head catering-head">
+    <div>
+      <h1>Catering Packages</h1>
+      <p class="catering-subtext">Choose the best package for your event and book easily online.</p>
+    </div>
+
+    <a href="#" class="green-btn">Booking List</a>
+  </div>
+
+  <section class="catering-layout">
+
+    <!-- LEFT SIDE: PACKAGE CARDS -->
+    <div class="package-grid">
+
+      <div class="package-card improved-package-card">
+        <img src="PackageA.jpg" alt="Package A">
+        <div class="package-content">
+          <h3>Package A</h3>
+          <p class="package-price">₱6,000.00</p>
+          <p class="package-pax">Good for 20 pax</p>
+
+          <div class="inclusion-box">
+            <h4>Inclusions:</h4>
+            <ul>
+              <li>2 Main Dishes</li>
+              <li>1 Vegetable Dish</li>
+              <li>Rice</li>
+              <li>Drinks</li>
+            </ul>
+          </div>
+
+          <button class="green-btn">Book Now</button>
+        </div>
+      </div>
+
+      <div class="package-card improved-package-card">
+        <img src="PackageB.jpg" alt="Package B">
+        <div class="package-content">
+          <h3>Package B</h3>
+          <p class="package-price">₱8,000.00</p>
+          <p class="package-pax">Good for 30 pax</p>
+
+          <div class="inclusion-box">
+            <h4>Inclusions:</h4>
+            <ul>
+              <li>3 Main Dishes</li>
+              <li>1 Pasta</li>
+              <li>Rice</li>
+              <li>Drinks</li>
+              <li>Dessert</li>
+            </ul>
+          </div>
+
+          <button class="green-btn">Book Now</button>
+        </div>
+      </div>
+
+      <div class="package-card improved-package-card">
+        <img src="PackageC.jpg" alt="Package C">
+        <div class="package-content">
+          <h3>Package C</h3>
+          <p class="package-price">₱10,000.00</p>
+          <p class="package-pax">Good for 40 pax</p>
+
+          <div class="inclusion-box">
+            <h4>Inclusions:</h4>
+            <ul>
+              <li>4 Main Dishes</li>
+              <li>1 Pasta</li>
+              <li>1 Vegetable Dish</li>
+              <li>Rice</li>
+              <li>Drinks</li>
+              <li>Dessert</li>
+            </ul>
+          </div>
+
+          <button class="green-btn">Book Now</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE: BOOKING FORM -->
+    <form class="form-panel catering-form">
+      <h2>Book a catering</h2>
+
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your name">
+
+      <label>Contact Number</label>
+      <input type="text" placeholder="+63">
+
+      <label>Event Date</label>
+      <input type="date">
+
+      <label>Event Time</label>
+      <input type="time">
+
+      <label>Number of guests</label>
+      <input type="number" placeholder="Enter number of guests">
+
+      <label>Address</label>
+      <input type="text" placeholder="Enter event address">
+
+      <label>Special notes Optional</label>
+      <textarea placeholder="Enter special notes"></textarea>
+
+      <button type="button" class="green-btn" onclick="submitBooking()">Submit booking</button>
+    </form>
+
+  </section>
+
+</main>
+
+<div class="modal" id="bookingModal">
+  <div class="modal-box">
+    <div class="check-icon">✓</div>
+    <h3>Booking Confirmed</h3>
+    <p>Thank you! Your catering booking has been submitted successfully.</p>
+    <br>
+    <button class="green-btn" onclick="location.reload()">OK</button>
+  </div>
+</div>
+
+<script src="Main.js"></script>
+</body>
+</html>
